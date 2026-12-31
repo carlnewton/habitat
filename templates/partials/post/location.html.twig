@@ -1,0 +1,26 @@
+{% if post.latitude is not null and post.longitude is not null %}
+    <h2 id="location">{{ 'fields.location.title' | trans }}</h2>
+    <div id="map-border" class="card mb-2 ratio ratio-16x9 rounded border border-4 border-primary border-opacity-50">
+        <div class="p-1">
+            <div
+                id="map"
+                data-center="{{ post.latitude }},{{ post.longitude }}"
+                data-showcurrentlocation="{{ 'buttons.show_current_location' | trans }}"
+                data-hidecurrentlocation="{{ 'buttons.hide_current_location' | trans }}"
+                data-measurementtype="{{ setting('locationMeasurement') }}"
+                data-measurement="{{ (setting('locationMeasurement') == 'km') ? 'measurement_units.kilometers.label.short' | trans : 'measurement_units.miles.label' | trans }}"
+                data-away="{{ 'measurement_units.away' | trans }}"
+                data-error="{{ 'map.validations.location_disabled' | trans }}"
+            ></div>
+        </div>
+    </div>
+    {# Match the map picker's precision and keep small values out of scientific notation in the geo URI. #}
+    {% set coordinates = '%.6F,%.6F' | format(post.latitude, post.longitude) %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <span class="text-body-secondary user-select-all" dir="ltr">{{ coordinates }}</span>
+        <a class="btn btn-outline-primary" href="geo:{{ coordinates }}">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            {{ 'buttons.open_in_maps' | trans }}
+        </a>
+    </div>
+{% endif %}
