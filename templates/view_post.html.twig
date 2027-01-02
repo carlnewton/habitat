@@ -82,23 +82,7 @@
                 {% endfor %}
             </div>
         {% endif %}
-        {% if post.latitude is not null and post.longitude is not null %}
-            <h2 id="location">{{ 'fields.location.title' | trans }}</h2>
-            <div id="map-border" class="card mb-4 ratio ratio-16x9 rounded border border-4 border-primary border-opacity-50">
-                <div class="p-1">
-                    <div
-                        id="map"
-                        data-center="{{ post.latitude }},{{ post.longitude }}"
-                        data-showcurrentlocation="{{ 'buttons.show_current_location' | trans }}"
-                        data-hidecurrentlocation="{{ 'buttons.hide_current_location' | trans }}"
-                        data-measurementtype="{{ setting('locationMeasurement') }}"
-                        data-measurement="{{ (setting('locationMeasurement') == 'km') ? 'measurement_units.kilometers.label.short' | trans : 'measurement_units.miles.label' | trans }}"
-                        data-away="{{ 'measurement_units.away' | trans }}"
-                        data-error="{{ 'map.validations.location_disabled' | trans }}"
-                    ></div>
-                </div>
-            </div>
-        {% endif %}
+        {% include 'partials/post/location.html.twig' %}
         <p class="text-muted float-end">
             {{ 'post.posted_by' | trans }}
             {% if is_granted('ROLE_SUPER_ADMIN') %}

@@ -331,6 +331,7 @@ buttons:
   use_current_location: "Use your current location"
   show_current_location: "Show your current location"
   hide_current_location: "Hide your current location"
+  open_in_maps: "Open in maps"
   save: "Save"
   insert: "Insert"
   update: "Update"
