@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Increase PHP `memory_limit` to 512mb to allow for larger file uploads
+
 ## [1.8.1] - 2026-12-18
+
+### Fixed
 
 - Upgrade to PHP 8.4.29
 
